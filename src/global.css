@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+
+/* Reset base + box sizing */
+
+/* Garantir altura total */
+
+
+/* Centralizar tudo na tela */
+body {
+  background-color: #282429;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
