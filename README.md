@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# Autocomplete com Debounce
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este projeto é um estudo de autocomplete com debounce utilizando a API do GitHub para buscar usuários.
 
-Currently, two official plugins are available:
+A aplicação permite pesquisar usuários em tempo real a partir de um campo de input, exibindo sugestões dinâmicas conforme o texto digitado. Para evitar requisições excessivas à API, foi implementado um hook customizado de debounce, que aguarda 300ms após a última digitação antes de disparar a busca.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+A comunicação com a API é gerenciada pelo @tanstack/react-query, garantindo cache automático, controle de estado assíncrono e melhor performance nas requisições. A busca só é executada quando há conteúdo válido no input, utilizando a propriedade enabled da query.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
 
-## Expanding the ESLint configuration
+- TypeScript
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- @tanstack/react-query
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Axios
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Tailwind CSS
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Como executar o projeto
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. Clone o repositório
+   
+`git clone <url-do-repositorio>`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. Acesse a pasta do projeto
+   
+`cd nome-do-projeto`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+5. Instale as dependências
+
+É necessário ter o Node.js instalado.
+
+`npm install`
+
+4. Execute o projeto
+   
+`npm run dev`
+
+6. Abra no navegador
+
+Normalmente o projeto ficará disponível em:
+
+http://localhost:5173
+
+## O que foi explorado
+
+- Consumo da API pública do GitHub
+
+- Implementação de autocomplete
+
+- Criação de um hook customizado de debounce
+
+- Controle de requisições com React Query
